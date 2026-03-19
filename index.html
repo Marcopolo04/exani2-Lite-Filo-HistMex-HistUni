@@ -23,11 +23,7 @@
             padding: 30px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
-        h1 {
-            text-align: center;
-            color: #ffd700;
-            margin-bottom: 20px;
-        }
+        h1 { text-align: center; color: #ffd700; margin-bottom: 20px; }
         .timer {
             font-size: 2.5rem;
             text-align: center;
@@ -39,17 +35,8 @@
             border-radius: 10px;
             background: rgba(255,68,68,0.1);
         }
-        .progress {
-            text-align: center;
-            font-size: 1.1rem;
-            margin-bottom: 20px;
-        }
-        .section {
-            text-align: center;
-            font-size: 1.3rem;
-            color: #ffd700;
-            margin-bottom: 10px;
-        }
+        .progress { text-align: center; font-size: 1.1rem; margin-bottom: 20px; }
+        .section { text-align: center; font-size: 1.3rem; color: #ffd700; margin-bottom: 10px; }
         .question {
             background: rgba(255,255,255,0.15);
             padding: 25px;
@@ -58,11 +45,7 @@
             font-size: 1.2rem;
             line-height: 1.5;
         }
-        .options {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
+        .options { display: flex; flex-direction: column; gap: 12px; }
         .option {
             background: rgba(255,255,255,0.1);
             padding: 15px;
@@ -70,13 +53,7 @@
             cursor: pointer;
             transition: all 0.3s;
         }
-        .option:hover {
-            background: rgba(255,215,0,0.2);
-            transform: translateX(5px);
-        }
-        .option input {
-            margin-right: 10px;
-        }
+        .option:hover { background: rgba(255,215,0,0.2); transform: translateX(5px); }
         button {
             background: #ffd700;
             color: #0f2027;
@@ -88,60 +65,30 @@
             cursor: pointer;
             width: 100%;
             margin-top: 20px;
-            transition: all 0.3s;
         }
-        button:hover {
-            background: #ffcc00;
-            transform: scale(1.03);
-        }
-        #feedback-screen, #results-screen {
-            display: none;
-        }
-        .feedback-correct {
-            color: #00ff00;
-            font-size: 1.8rem;
-        }
-        .feedback-incorrect {
-            color: #ff4444;
-            font-size: 1.8rem;
-        }
-        .start-screen {
-            text-align: center;
-        }
-        input[type="text"], input[type="email"] {
-            width: 80%;
-            padding: 12px;
-            margin: 10px 0;
-            border-radius: 8px;
-            border: none;
-            font-size: 1.1rem;
-        }
-        .results {
-            text-align: center;
-            font-size: 1.4rem;
-        }
-        .results p {
-            margin: 15px 0;
-        }
+        button:hover { background: #ffcc00; transform: scale(1.03); }
+        .feedback-correct { color: #00ff00; font-size: 1.8rem; }
+        .feedback-incorrect { color: #ff4444; font-size: 1.8rem; }
+        #feedback-screen, #results-screen { display: none; }
     </style>
 </head>
 <body>
     <div class="container">
+
         <!-- Pantalla inicial -->
-        <div id="start-screen" class="start-screen">
+        <div id="start-screen">
             <h1>🎓 Simulador Exani II Ceneval</h1>
             <p style="font-size:1.2rem;margin:20px 0;">Literatura + Historia Universal + Historia de México + Filosofía</p>
-            <p style="color:#ffd700;">20 preguntas por área • 80 total • Retroalimentación inmediata • Cronómetro 90 minutos</p>
+            <p style="color:#ffd700;">80 preguntas • Retroalimentación inmediata • 90 minutos</p>
             
             <label style="display:block;margin:15px 0;">Nombre completo:<br>
-                <input type="text" id="name" placeholder="Ingresa tu nombre" required>
+                <input type="text" id="name" placeholder="Ingresa tu nombre" style="width:80%;padding:12px;margin:10px 0;border-radius:8px;">
             </label>
             <label style="display:block;margin:15px 0;">Correo electrónico:<br>
-                <input type="email" id="email" placeholder="tu@email.com" required>
+                <input type="email" id="email" placeholder="tu@email.com" style="width:80%;padding:12px;margin:10px 0;border-radius:8px;">
             </label>
             
             <button onclick="iniciarExamen()">INICIAR EXAMEN</button>
-            <p style="font-size:0.9rem;margin-top:20px;color:#aaa;">Los resultados se enviarán automáticamente a tu Google Sheet</p>
         </div>
 
         <!-- Pantalla del examen -->
@@ -149,29 +96,28 @@
             <h1>Examen Simulador Ceneval Exani II</h1>
             <div class="timer" id="timer">90:00</div>
             <div class="section" id="section-title">Sección: Literatura</div>
-            <div class="progress" id="progress">Pregunta <span id="current-q">1</span> de 80</div>
+            <div class="progress">Pregunta <span id="current-q">1</span> de 80</div>
             
             <div class="question" id="question-text"></div>
-            
             <div class="options" id="options-container"></div>
             
             <button onclick="enviarRespuesta()">Enviar respuesta</button>
         </div>
 
-        <!-- Pantalla de retroalimentación -->
+        <!-- Retroalimentación -->
         <div id="feedback-screen">
             <h2 id="feedback-title" class="feedback-correct">¡Correcto!</h2>
             <div class="question" id="feedback-question"></div>
-            <p style="font-size:1.1rem;margin:20px 0;"><strong>Tu respuesta:</strong> <span id="user-answer"></span></p>
-            <p style="font-size:1.1rem;margin:20px 0;"><strong>Respuesta correcta:</strong> <span id="correct-answer"></span></p>
-            <div id="explanation" style="background:rgba(255,255,255,0.15);padding:20px;border-radius:10px;font-size:1.05rem;"></div>
+            <p><strong>Tu respuesta:</strong> <span id="user-answer"></span></p>
+            <p><strong>Respuesta correcta:</strong> <span id="correct-answer"></span></p>
+            <div id="explanation" style="background:rgba(255,255,255,0.15);padding:20px;border-radius:10px;"></div>
             <button onclick="siguientePregunta()">Siguiente pregunta →</button>
         </div>
 
-        <!-- Pantalla de resultados -->
+        <!-- Resultados -->
         <div id="results-screen">
             <h1>¡Examen finalizado!</h1>
-            <div class="results">
+            <div style="text-align:center;font-size:1.4rem;">
                 <p id="final-score" style="font-size:2.5rem;color:#ffd700;"></p>
                 <p id="final-name"></p>
                 <p id="final-email"></p>
@@ -182,697 +128,165 @@
     </div>
 
     <script>
-        // ==================== DATOS DEL EXAMEN (80 preguntas) ====================
-        // 20 Literatura (extraídas y razonadas del documento PDF)
-        // 20 Historia Universal
-        // 20 Historia de México
-        // 20 Filosofía
-        // Respuestas correctas + explicaciones basadas en el documento y conocimiento estándar
-
+        // ==================== 80 PREGUNTAS COMPLETAS ====================
         const preguntas = [
-            // ==================== LITERATURA (20 preguntas) ====================
-            {
-                categoria: "Literatura",
-                texto: "1.- A la serie de enunciados conectados entre sí, con lo cual el hablante da a conocer un evento o acontecimiento al público en general, se le conoce como:",
-                opciones: ["A) texto.", "B) noticia.", "C) diálogo.", "D) plática."],
-                correcta: "A",
-                explicacion: "Es un texto. El texto es la unidad básica de comunicación que conecta enunciados para informar un evento."
-            },
-            {
-                categoria: "Literatura",
-                texto: "2.- Cuando un escritor decide que la organización textual del tema en un texto inicia de lo más concreto a lo más abstracto, se dice que utiliza el método:",
-                opciones: ["A) inductivo.", "B) deductivo.", "C) inductivo–deductivo.", "D) deductivo–inductivo."],
-                correcta: "A",
-                explicacion: "Método inductivo: parte de lo concreto/particular hacia lo abstracto/general."
-            },
-            {
-                categoria: "Literatura",
-                texto: "3.- El texto periodístico tiene la característica esencial de utilizar la función ______________ como base para su desarrollo lingüístico.",
-                opciones: ["A) apelativa", "B) expresiva", "C) referencial", "D) argumentativa"],
-                correcta: "C",
-                explicacion: "Función referencial: informa hechos de manera objetiva."
-            },
-            {
-                categoria: "Literatura",
-                texto: "4.- Es muy común que en un texto periodístico se repita continuamente el nombre del personaje o suceso, a esta propiedad particular del texto se le conoce como:",
-                opciones: ["A) coherencia.", "B) reiteración.", "C) pleonasmo.", "D) adecuación."],
-                correcta: "B",
-                explicacion: "Reiteración para mantener la claridad en el texto periodístico."
-            },
-            {
-                categoria: "Literatura",
-                texto: "5.- Ciencia que coadyuva a perfeccionar la adecuación de las palabras en un texto.",
-                opciones: ["A) Sintáxis.", "B) Semiótica.", "C) Redacción.", "D) Gramática."],
-                correcta: "D",
-                explicacion: "Gramática regula la correcta adecuación de las palabras."
-            },
-            {
-                categoria: "Literatura",
-                texto: "6.- La organización textual en la revista “Vértigo” al ser del tipo político, tiene la característica de utilizar la función de la lengua:",
-                opciones: ["A) apelativa.", "B) descriptiva.", "C) referencial.", "D) argumentativa."],
-                correcta: "D",
-                explicacion: "Función argumentativa en textos políticos."
-            },
-            {
-                categoria: "Literatura",
-                texto: "7.- Texto en el que predomina la acción dialogada entre dos o más personajes.",
-                opciones: ["A) Lírico", "B) Épico", "C) Poético", "D) Dramático"],
-                correcta: "D",
-                explicacion: "Género dramático se basa en diálogo."
-            },
-            {
-                categoria: "Literatura",
-                texto: "8.- En un texto dramático, la acción es la parte fundamental, junto con _________, la cual va encaminada a resolver un problema.",
-                opciones: ["A) el nudo", "B) la tensión", "C) el desenlace", "D) el desarrollo"],
-                correcta: "C",
-                explicacion: "El desenlace resuelve el conflicto."
-            },
-            {
-                categoria: "Literatura",
-                texto: "9.- Entre los personajes principales de un texto dramático, por lo regular, siempre existe lo siguiente, excepto:",
-                opciones: ["A) acción.", "B) diálogo.", "C) conflicto.", "D) armonía."],
-                correcta: "D",
-                explicacion: "Siempre hay conflicto, no armonía."
-            },
-            {
-                categoria: "Literatura",
-                texto: "10.-Género de texto drámatico extenso de tono solemne cuya acción de los personajes es enfrentada a un problema.",
-                opciones: ["A) Novela", "B) Epopeya", "C) Tragedia", "D) Comedia"],
-                correcta: "C",
-                explicacion: "Tragedia: tono solemne y conflicto grave."
-            },
-            {
-                categoria: "Literatura",
-                texto: "11.- El texto poético tiene como característica:",
-                opciones: ["A) el lenguaje denotativo.", "B) escritura sólo en verso.", "C) el lenguaje connotativo.", "D) forma de expresión figurada."],
-                correcta: "C",
-                explicacion: "Lenguaje connotativo (sentido figurado)."
-            },
-            {
-                categoria: "Literatura",
-                texto: "12.- La métrica de un poema es el resultado:",
-                opciones: ["A) del ritmo anacruso y mixto.", "B) de la rima asonante y consonante.", "C) del cómputo silábico de los versos.", "D) de las metáforas y comparaciones."],
-                correcta: "C",
-                explicacion: "Métrica = conteo de sílabas."
-            },
-            {
-                categoria: "Literatura",
-                texto: "13.- Con base al recurso literario metro, el poema 'Y fueron de la tarde las claras agonías...' es:",
-                opciones: ["A) eneasílabo.", "B) alejandrino.", "C) dodecasílabo.", "D) endecasílabo."],
-                correcta: "B",
-                explicacion: "Versos de 14 sílabas = alejandrino."
-            },
-            {
-                categoria: "Literatura",
-                texto: "14.- Las sílabas tónicas y acentuadas en las palabras finales de los renglones, producen:",
-                opciones: ["A) la rima.", "B) el ritmo.", "C) el verso.", "D) el metro."],
-                correcta: "A",
-                explicacion: "La rima se produce por la coincidencia de sonidos finales."
-            },
-            {
-                categoria: "Literatura",
-                texto: "15.-Como se puede observar, las últimas palabras de cada renglón del verso del poema tienen la característica de ser iguales el primero y cuarto y el segundo y tercero respectivamente; ésto le da ________ al mismo.",
-                opciones: ["A) la rima.", "B) el ritmo.", "C) la forma.", "D) la métrica."],
-                correcta: "A",
-                explicacion: "Rima cruzada ABAB."
-            },
-            {
-                categoria: "Literatura",
-                texto: "16.-La metáfora consta de tres elementos esenciales en su estructura, los cuales son los siguientes, excepto:",
-                opciones: ["A) tenor.", "B) retórica.", "C) vehículo.", "D) fundamento."],
-                correcta: "B",
-                explicacion: "Elementos: tenor, vehículo y fundamento (no retórica)."
-            },
-            {
-                categoria: "Literatura",
-                texto: "17.- Procedimiento poético que consiste en yuxtaponer dos metáforas que juntas dan el simbólico medio de expresar un solo pensamiento.",
-                opciones: ["A) Elipsis.", "B) Hipérbole.", "C) Difrasismo.", "D) Prosopopeya."],
-                correcta: "C",
-                explicacion: "Difrasismo (típico del náhuatl)."
-            },
-            {
-                categoria: "Literatura",
-                texto: "18.- En el texto 'Vienen en escuadrones los mancebos...' se observa el recurso literario:",
-                opciones: ["A) silepsis.", "B) metáfora.", "C) difrasismo.", "D) hipérbaton."],
-                correcta: "C",
-                explicacion: "Difrasismo: 'emplumado mi esclavo'."
-            },
-            {
-                categoria: "Literatura",
-                texto: "19.- En el segundo párrafo se utiliza el recurso literario:",
-                opciones: ["A) elipsis.", "B) silepsis.", "C) difrasismo.", "D) onomatopeya."],
-                correcta: "A",
-                explicacion: "Elipsis: omisión de palabras."
-            },
-            {
-                categoria: "Literatura",
-                texto: "20.- En el siguiente fragmento del verso del Himno Nacional, se utiliza el recurso literario: '... y retiemble en sus centros la tierra al sonoro rugir del cañón.'",
-                opciones: ["A) símil.", "B) epíteto.", "C) silepsis.", "D) metáfora."],
-                correcta: "D",
-                explicacion: "Metáfora: el rugir del cañón."
-            },
+            // LITERATURA 1-20
+            {categoria:"Literatura", texto:"1.- A la serie de enunciados conectados entre sí, con lo cual el hablante da a conocer un evento o acontecimiento al público en general, se le conoce como:", opciones:["A) texto.","B) noticia.","C) diálogo.","D) plática."], correcta:"A", explicacion:"Es un texto. El texto es la unidad básica de comunicación."},
+            {categoria:"Literatura", texto:"2.- Cuando un escritor decide que la organización textual del tema en un texto inicia de lo más concreto a lo más abstracto, se dice que utiliza el método:", opciones:["A) inductivo.","B) deductivo.","C) inductivo–deductivo.","D) deductivo–inductivo."], correcta:"A", explicacion:"Método inductivo: parte de lo concreto a lo abstracto."},
+            {categoria:"Literatura", texto:"3.- El texto periodístico tiene la característica esencial de utilizar la función ______________ como base para su desarrollo lingüístico.", opciones:["A) apelativa","B) expresiva","C) referencial","D) argumentativa"], correcta:"C", explicacion:"Función referencial."},
+            {categoria:"Literatura", texto:"4.- Es muy común que en un texto periodístico se repita continuamente el nombre del personaje o suceso, a esta propiedad particular del texto se le conoce como:", opciones:["A) coherencia.","B) reiteración.","C) pleonasmo.","D) adecuación."], correcta:"B", explicacion:"Reiteración."},
+            {categoria:"Literatura", texto:"5.- Ciencia que coadyuva a perfeccionar la adecuación de las palabras en un texto.", opciones:["A) Sintáxis.","B) Semiótica.","C) Redacción.","D) Gramática."], correcta:"D", explicacion:"Gramática."},
+            {categoria:"Literatura", texto:"6.- La organización textual en la revista “Vértigo” al ser del tipo político, tiene la característica de utilizar la función de la lengua:", opciones:["A) apelativa.","B) descriptiva.","C) referencial.","D) argumentativa."], correcta:"D", explicacion:"Función argumentativa."},
+            {categoria:"Literatura", texto:"7.- Texto en el que predomina la acción dialogada entre dos o más personajes.", opciones:["A) Lírico","B) Épico","C) Poético","D) Dramático"], correcta:"D", explicacion:"Género dramático."},
+            {categoria:"Literatura", texto:"8.- En un texto dramático, la acción es la parte fundamental, junto con _________, la cual va encaminada a resolver un problema.", opciones:["A) el nudo","B) la tensión","C) el desenlace","D) el desarrollo"], correcta:"C", explicacion:"El desenlace resuelve el conflicto."},
+            {categoria:"Literatura", texto:"9.- Entre los personajes principales de un texto dramático, por lo regular, siempre existe lo siguiente, excepto:", opciones:["A) acción.","B) diálogo.","C) conflicto.","D) armonía."], correcta:"D", explicacion:"Siempre hay conflicto."},
+            {categoria:"Literatura", texto:"10.-Género de texto drámatico extenso de tono solemne cuya acción de los personajes es enfrentada a un problema.", opciones:["A) Novela","B) Epopeya","C) Tragedia","D) Comedia"], correcta:"C", explicacion:"Tragedia."},
+            {categoria:"Literatura", texto:"11.- El texto poético tiene como característica:", opciones:["A) el lenguaje denotativo.","B) escritura sólo en verso.","C) el lenguaje connotativo.","D) forma de expresión figurada."], correcta:"C", explicacion:"Lenguaje connotativo."},
+            {categoria:"Literatura", texto:"12.- La métrica de un poema es el resultado:", opciones:["A) del ritmo anacruso y mixto.","B) de la rima asonante y consonante.","C) del cómputo silábico de los versos.","D) de las metáforas y comparaciones."], correcta:"C", explicacion:"Cómputo silábico."},
+            {categoria:"Literatura", texto:"13.- Con base al recurso literario metro, el poema 'Y fueron de la tarde las claras agonías...' es:", opciones:["A) eneasílabo.","B) alejandrino.","C) dodecasílabo.","D) endecasílabo."], correcta:"B", explicacion:"Alejandrino (14 sílabas)."},
+            {categoria:"Literatura", texto:"14.- Las sílabas tónicas y acentuadas en las palabras finales de los renglones, producen:", opciones:["A) la rima.","B) el ritmo.","C) el verso.","D) el metro."], correcta:"A", explicacion:"La rima."},
+            {categoria:"Literatura", texto:"15.-Como se puede observar, las últimas palabras de cada renglón del verso del poema tienen la característica de ser iguales el primero y cuarto y el segundo y tercero respectivamente; ésto le da ________ al mismo.", opciones:["A) la rima.","B) el ritmo.","C) la forma.","D) la métrica."], correcta:"A", explicacion:"Rima cruzada."},
+            {categoria:"Literatura", texto:"16.-La metáfora consta de tres elementos esenciales en su estructura, los cuales son los siguientes, excepto:", opciones:["A) tenor.","B) retórica.","C) vehículo.","D) fundamento."], correcta:"B", explicacion:"Los elementos son tenor, vehículo y fundamento."},
+            {categoria:"Literatura", texto:"17.- Procedimiento poético que consiste en yuxtaponer dos metáforas que juntas dan el simbólico medio de expresar un solo pensamiento.", opciones:["A) Elipsis.","B) Hipérbole.","C) Difrasismo.","D) Prosopopeya."], correcta:"C", explicacion:"Difrasismo."},
+            {categoria:"Literatura", texto:"18.- En el texto 'Vienen en escuadrones los mancebos...' se observa el recurso literario:", opciones:["A) silepsis.","B) metáfora.","C) difrasismo.","D) hipérbaton."], correcta:"C", explicacion:"Difrasismo."},
+            {categoria:"Literatura", texto:"19.- En el segundo párrafo se utiliza el recurso literario:", opciones:["A) elipsis.","B) silepsis.","C) difrasismo.","D) onomatopeya."], correcta:"A", explicacion:"Elipsis."},
+            {categoria:"Literatura", texto:"20.- En el siguiente fragmento del verso del Himno Nacional, se utiliza el recurso literario: '... y retiemble en sus centros la tierra al sonoro rugir del cañón.'", opciones:["A) símil.","B) epíteto.","C) silepsis.","D) metáfora."], correcta:"D", explicacion:"Metáfora."},
 
-            // ==================== HISTORIA UNIVERSAL (20 preguntas) ====================
-            {
-                categoria: "Historia Universal",
-                texto: "1.- De las siguientes fuentes de la historia, ¿cuál se considera una fuente iconográfica?",
-                opciones: ["A) Pintura", "B) Moneda", "C) Documento", "D) Vestimenta"],
-                correcta: "A",
-                explicacion: "La pintura representa visualmente hechos históricos (fuente iconográfica)."
-            },
-            {
-                categoria: "Historia Universal",
-                texto: "2.- Corriente histórica que con base a los modos de producción, interpreta los hechos históricos.",
-                opciones: ["A) Historicismo", "B) Estructuralismo", "C) Materialismo histórico", "D) Escuela de los Annales"],
-                correcta: "C",
-                explicacion: "Materialismo histórico (Marx)."
-            },
-            {
-                categoria: "Historia Universal",
-                texto: "3.- Corriente histórica que interpreta por medio de la reducción, con tendencia intelectual los hechos.",
-                opciones: ["A) Idealismo", "B) Historicismo", "C) Positivismo", "D) Materialismo histórico"],
-                correcta: "C",
-                explicacion: "Positivismo reduce los hechos a lo observable."
-            },
-            {
-                categoria: "Historia Universal",
-                texto: "4.- En la historia el sujeto de estudio se divide en los rubros siguientes, excepto:",
-                opciones: ["A) hechos.", "B) materiales.", "C) no materiales.", "D) protagonistas."],
-                correcta: "D",
-                explicacion: "Los protagonistas no son un rubro estructural."
-            },
-            {
-                categoria: "Historia Universal",
-                texto: "5.- Con base a la periodicidad de la historia, la Edad Media dio inicio con:",
-                opciones: ["A) el inicio del Absolutismo.", "B) la implantación del feudalismo.", "C) la caída del Imperio Romano de Oriente.", "D) la invasión a Constantinopla por los turcos."],
-                correcta: "C",
-                explicacion: "Caída del Imperio Romano de Occidente (476 d.C.) marca el inicio."
-            },
-            {
-                categoria: "Historia Universal",
-                texto: "6.- El Absolutismo o antiguo régimen de la época moderna se caracterizó porque los reyes:",
-                opciones: ["A) repartieron sus tierras entre los nobles.", "B) ostentaron todos los poderes del Estado.", "C) se apoyaron en la razón, la igualdad y sobre todo en la libertad.", "D) establecieron el Estado que actuó como órgano rector de las actividades económicas."],
-                correcta: "B",
-                explicacion: "Rey absoluto = todos los poderes."
-            },
-            {
-                categoria: "Historia Universal",
-                texto: "7.- El sector de la industria más importante en la Edad Moderna del siglo XVII, fue la____________.",
-                opciones: ["A) textil", "B) artesanal", "C) metalúrgica", "D) manufacturera"],
-                correcta: "A",
-                explicacion: "Industria textil fue la más importante."
-            },
-            {
-                categoria: "Historia Universal",
-                texto: "8.- A la expansión de mercados y la protección de los intereses comerciales iniciado en la Edad Moderna, se le conoció como:",
-                opciones: ["A) liberalismo.", "B) feudalismo.", "C) capitalismo.", "D) mercantilismo."],
-                correcta: "D",
-                explicacion: "Mercantilismo."
-            },
-            {
-                categoria: "Historia Universal",
-                texto: "9.- La Ilustración del siglo XVIII pretendía fomentar:",
-                opciones: ["A) la cultura.", "B) las ciencias.", "C) el capitalismo.", "D) el despotismo ilustrado."],
-                correcta: "B",
-                explicacion: "Las ciencias y la razón."
-            },
-            {
-                categoria: "Historia Universal",
-                texto: "10.- Obra de la Ilustración en la que se expone la organización de un Estado democrático basado en el pueblo.",
-                opciones: ["A) El príncipe", "B) El Contrato Social", "C) El espíritu de las leyes", "D) Ensayo sobre el gobierno civil"],
-                correcta: "B",
-                explicacion: "El Contrato Social de Rousseau."
-            },
-            {
-                categoria: "Historia Universal",
-                texto: "11.- John Locke en su obra el “Ensayo sobre el gobierno civil” estableció el principio de:",
-                opciones: ["A) la necesidad de la división de poderes del Estado.", "B) la importancia de la razón humana y de los derechos del hombre.", "C) la crítica sobre la actuación de la sociedad y el gobierno francés.", "D) la organización de un Estado democrático basado en el pueblo."],
-                correcta: "B",
-                explicacion: "Derechos naturales del hombre."
-            },
-            {
-                categoria: "Historia Universal",
-                texto: "12.-Los principios de la resolución del Segundo Congreso Continental durante la independencia de las trece colonias (1776), fueron los siguientes, excepto:",
-                opciones: ["A) igualdad política.", "B) derechos humanos.", "C) soberanía nacional.", "D) abolición de la esclavitud."],
-                correcta: "D",
-                explicacion: "La esclavitud no fue abolida en 1776."
-            },
-            {
-                categoria: "Historia Universal",
-                texto: "13.-La Declaración de los Derechos del Hombre y el Ciudadano surgida de la Revolución Francesa postulaba las siguientes libertades, excepto:",
-                opciones: ["A) de culto.", "B) de palabra.", "C) a la propiedad.", "D) de pensamiento."],
-                correcta: "D",
-                explicacion: "La libertad de pensamiento no aparece explícitamente."
-            },
-            {
-                categoria: "Historia Universal",
-                texto: "14.- La Asamblea Nacional Constituyente creada durante la Revolución Francesa, tenía como fin:",
-                opciones: ["A) derrocar al monarca.", "B) implantar un régimen democrático.", "C) elaborar una nueva Constitución.", "D) eliminar la economía mercantilista."],
-                correcta: "C",
-                explicacion: "Elaborar la Constitución de 1791."
-            },
-            {
-                categoria: "Historia Universal",
-                texto: "15.- Durante la tercera etapa de la Revolución francesa, el poder ejecutivo estuvo en manos de:",
-                opciones: ["A) un Directorio.", "B) los jacobinos.", "C) los girondinos.", "D) Napoleón Bonaparte."],
-                correcta: "A",
-                explicacion: "Directorio (1795-1799)."
-            },
-            {
-                categoria: "Historia Universal",
-                texto: "16.- Una de las aportaciones de Napoleón Bonaparte fueron los siguientes códigos, excepto:",
-                opciones: ["A) civil.", "B) penal.", "C) comercio.", "D) ejecutivo."],
-                correcta: "D",
-                explicacion: "No existe código ejecutivo."
-            },
-            {
-                categoria: "Historia Universal",
-                texto: "17.- Durante el gobierno de Napoleón Bonaparte su principal oponente para evitar su expansión en toda Europa fue:",
-                opciones: ["A) el Papa Pío VII.", "B) el zar Alejandro I de Rusia.", "C) el rey Fernando VII de España.", "D) el ministro británico William Pitt."],
-                correcta: "B",
-                explicacion: "Zar Alejandro I (campaña de Rusia 1812)."
-            },
-            {
-                categoria: "Historia Universal",
-                texto: "18.- La Santa Alianza tuvo como propósito inicial:",
-                opciones: ["A) defender las monarquías absolutas.", "B) reorganizar el mapa político del centro de Europa.", "C) terminar con la resistencia de Napoleón Bonaparte.", "D) conservar la paz y fraternidad mediante la fe cristiana."],
-                correcta: "A",
-                explicacion: "Defensa de las monarquías absolutas."
-            },
-            {
-                categoria: "Historia Universal",
-                texto: "19.- Las características esenciales para que se diera el inicio de la independencia de las colonias en Hispanoamérica fueron las siguientes, excepto:",
-                opciones: ["A) las ideas de la Ilustración.", "B) la invasión de Napoleón a España.", "C) la expulsión de los jesuitas de América.", "D) el rol secundario de los criollos en Hispanoamérica."],
-                correcta: "D",
-                explicacion: "Los criollos tuvieron rol protagónico."
-            },
-            {
-                categoria: "Historia Universal",
-                texto: "20.- Doctrina que en la época de la independencia de Hispanoamérica influyó en los caudillos para su emancipación.",
-                opciones: ["A) Monroe.", "B) Marshall.", "C) Ilustración.", "D) Liberalismo."],
-                correcta: "C",
-                explicacion: "Ideas de la Ilustración."
-            },
+            // HISTORIA UNIVERSAL 21-40
+            {categoria:"Historia Universal", texto:"1.- De las siguientes fuentes de la historia, ¿cuál se considera una fuente iconográfica?", opciones:["A) Pintura","B) Moneda","C) Documento","D) Vestimenta"], correcta:"A", explicacion:"La pintura es fuente iconográfica."},
+            {categoria:"Historia Universal", texto:"2.- Corriente histórica que con base a los modos de producción, interpreta los hechos históricos.", opciones:["A) Historicismo","B) Estructuralismo","C) Materialismo histórico","D) Escuela de los Annales"], correcta:"C", explicacion:"Materialismo histórico."},
+            {categoria:"Historia Universal", texto:"3.- Corriente histórica que interpreta por medio de la reducción, con tendencia intelectual los hechos.", opciones:["A) Idealismo","B) Historicismo","C) Positivismo","D) Materialismo histórico"], correcta:"C", explicacion:"Positivismo."},
+            {categoria:"Historia Universal", texto:"4.- En la historia el sujeto de estudio se divide en los rubros siguientes, excepto:", opciones:["A) hechos.","B) materiales.","C) no materiales.","D) protagonistas."], correcta:"D", explicacion:"Protagonistas no es un rubro."},
+            {categoria:"Historia Universal", texto:"5.- Con base a la periodicidad de la historia, la Edad Media dio inicio con:", opciones:["A) el inicio del Absolutismo.","B) la implantación del feudalismo.","C) la caída del Imperio Romano de Oriente.","D) la invasión a Constantinopla por los turcos."], correcta:"C", explicacion:"476 d.C."},
+            {categoria:"Historia Universal", texto:"6.- El Absolutismo o antiguo régimen de la época moderna se caracterizó porque los reyes:", opciones:["A) repartieron sus tierras entre los nobles.","B) ostentaron todos los poderes del Estado.","C) se apoyaron en la razón, la igualdad y sobre todo en la libertad.","D) establecieron el Estado que actuó como órgano rector de las actividades económicas."], correcta:"B", explicacion:"Todos los poderes."},
+            {categoria:"Historia Universal", texto:"7.- El sector de la industria más importante en la Edad Moderna del siglo XVII, fue la____________.", opciones:["A) textil","B) artesanal","C) metalúrgica","D) manufacturera"], correcta:"A", explicacion:"Textil."},
+            {categoria:"Historia Universal", texto:"8.- A la expansión de mercados y la protección de los intereses comerciales iniciado en la Edad Moderna, se le conoció como:", opciones:["A) liberalismo.","B) feudalismo.","C) capitalismo.","D) mercantilismo."], correcta:"D", explicacion:"Mercantilismo."},
+            {categoria:"Historia Universal", texto:"9.- La Ilustración del siglo XVIII pretendía fomentar:", opciones:["A) la cultura.","B) las ciencias.","C) el capitalismo.","D) el despotismo ilustrado."], correcta:"B", explicacion:"Las ciencias."},
+            {categoria:"Historia Universal", texto:"10.- Obra de la Ilustración en la que se expone la organización de un Estado democrático basado en el pueblo.", opciones:["A) El príncipe","B) El Contrato Social","C) El espíritu de las leyes","D) Ensayo sobre el gobierno civil"], correcta:"B", explicacion:"Rousseau."},
+            {categoria:"Historia Universal", texto:"11.- John Locke en su obra el “Ensayo sobre el gobierno civil” estableció el principio de:", opciones:["A) la necesidad de la división de poderes del Estado.","B) la importancia de la razón humana y de los derechos del hombre.","C) la crítica sobre la actuación de la sociedad y el gobierno francés.","D) la organización de un Estado democrático basado en el pueblo."], correcta:"B", explicacion:"Derechos naturales."},
+            {categoria:"Historia Universal", texto:"12.-Los principios de la resolución del Segundo Congreso Continental durante la independencia de las trece colonias (1776), fueron los siguientes, excepto:", opciones:["A) igualdad política.","B) derechos humanos.","C) soberanía nacional.","D) abolición de la esclavitud."], correcta:"D", explicacion:"No se abolió la esclavitud."},
+            {categoria:"Historia Universal", texto:"13.-La Declaración de los Derechos del Hombre y el Ciudadano surgida de la Revolución Francesa postulaba las siguientes libertades, excepto:", opciones:["A) de culto.","B) de palabra.","C) a la propiedad.","D) de pensamiento."], correcta:"D", explicacion:"No aparece explícitamente."},
+            {categoria:"Historia Universal", texto:"14.- La Asamblea Nacional Constituyente creada durante la Revolución Francesa, tenía como fin:", opciones:["A) derrocar al monarca.","B) implantar un régimen democrático.","C) elaborar una nueva Constitución.","D) eliminar la economía mercantilista."], correcta:"C", explicacion:"Constitución de 1791."},
+            {categoria:"Historia Universal", texto:"15.- Durante la tercera etapa de la Revolución francesa, el poder ejecutivo estuvo en manos de:", opciones:["A) un Directorio.","B) los jacobinos.","C) los girondinos.","D) Napoleón Bonaparte."], correcta:"A", explicacion:"Directorio."},
+            {categoria:"Historia Universal", texto:"16.- Una de las aportaciones de Napoleón Bonaparte fueron los siguientes códigos, excepto:", opciones:["A) civil.","B) penal.","C) comercio.","D) ejecutivo."], correcta:"D", explicacion:"No existe código ejecutivo."},
+            {categoria:"Historia Universal", texto:"17.- Durante el gobierno de Napoleón Bonaparte su principal oponente para evitar su expansión en toda Europa fue:", opciones:["A) el Papa Pío VII.","B) el zar Alejandro I de Rusia.","C) el rey Fernando VII de España.","D) el ministro británico William Pitt."], correcta:"B", explicacion:"Zar Alejandro I."},
+            {categoria:"Historia Universal", texto:"18.- La Santa Alianza tuvo como propósito inicial:", opciones:["A) defender las monarquías absolutas.","B) reorganizar el mapa político del centro de Europa.","C) terminar con la resistencia de Napoleón Bonaparte.","D) conservar la paz y fraternidad mediante la fe cristiana."], correcta:"A", explicacion:"Defensa de monarquías absolutas."},
+            {categoria:"Historia Universal", texto:"19.- Las características esenciales para que se diera el inicio de la independencia de las colonias en Hispanoamérica fueron las siguientes, excepto:", opciones:["A) las ideas de la Ilustración.","B) la invasión de Napoleón a España.","C) la expulsión de los jesuitas de América.","D) el rol secundario de los criollos en Hispanoamérica."], correcta:"D", explicacion:"Criollos fueron protagonistas."},
+            {categoria:"Historia Universal", texto:"20.- Doctrina que en la época de la independencia de Hispanoamérica influyó en los caudillos para su emancipación.", opciones:["A) Monroe.","B) Marshall.","C) Ilustración.","D) Liberalismo."], correcta:"C", explicacion:"Ilustración."},
 
-            // ==================== HISTORIA DE MÉXICO (20 preguntas) ====================
-            {
-                categoria: "Historia de México",
-                texto: "1.- En el periodo preclásico de Mesoamérica, una de las primeras civilizaciones que se estableció en el Altiplano central, fueron los:",
-                opciones: ["A) toltecas.", "B) mexicas.", "C) cuicuilcas.", "D) teotihuacanos."],
-                correcta: "C",
-                explicacion: "Cuicuilco (preclásico)."
-            },
-            {
-                categoria: "Historia de México",
-                texto: "2.- Los Batabood fueron parte de la estructura política de los pueblos mayas y estaba compuesto por los:",
-                opciones: ["A) militares.", "B) jefes locales.", "C) sacerdotes.", "D) comerciantes."],
-                correcta: "B",
-                explicacion: "Batab = jefes locales."
-            },
-            {
-                categoria: "Historia de México",
-                texto: "3.- Una de las características fundamentales de las sociedades en las primeras civilizaciones mesoamericanas, fue que:",
-                opciones: ["A) la familia definía el estrato social.", "B) los guerreros gobernaban los pueblos.", "C) el poder lo ostentaban los patriarcas.", "D) en la parte superior de la sociedad se encontraban los sacerdotes."],
-                correcta: "D",
-                explicacion: "Teocracia: sacerdotes en la cúspide."
-            },
-            {
-                categoria: "Historia de México",
-                texto: "4.- El Popol Vuh fue una obra literaria de los mayas, la cual trata de:",
-                opciones: ["A) los dioses.", "B) la poesía maya.", "C) la creación de la tierra.", "D) los descubrimientos astronómicos."],
-                correcta: "C",
-                explicacion: "Libro sagrado de la creación."
-            },
-            {
-                categoria: "Historia de México",
-                texto: "5.- Durante la época de esplendor de los aztecas, aunque no existía una clase media definida dentro de la estructura social, se puede decir que si se compara con la situación actual ésta sería compuesta por:",
-                opciones: ["A) comerciantes y artesanos.", "B) empresarios y funcionarios de gobierno.", "C) militares de alto rango y empresarios.", "D) capitalistas y funcionarios de gobierno."],
-                correcta: "A",
-                explicacion: "Pochtecas y artesanos = clase media equivalente."
-            },
-            {
-                categoria: "Historia de México",
-                texto: "6.- Según la historia, Cortés vio actuar por primera vez a los recaudadores de tributo de Moctezuma en la ciudad de:",
-                opciones: ["A) Cholula.", "B) Tlaxcala.", "C) Villa Rica.", "D) Cempoala."],
-                correcta: "D",
-                explicacion: "Cempoala."
-            },
-            {
-                categoria: "Historia de México",
-                texto: "7.- Las características esenciales de la conquista de México fueron principalmente militar y:",
-                opciones: ["A) social.", "B) política.", "C) espiritual.", "D) económica."],
-                correcta: "C",
-                explicacion: "Conquista espiritual (evangelización)."
-            },
-            {
-                categoria: "Historia de México",
-                texto: "8.- Algunas características de la encomienda implantada por Hernán Cortés en la Nueva España, fueron:",
-                opciones: ["A) I, II y III", "B) I, III y VI", "C) II, III y VII", "D) II, VI y VII"],
-                correcta: "C",
-                explicacion: "Pago de tributo, instrucción y asignación de indígenas."
-            },
-            {
-                categoria: "Historia de México",
-                texto: "9.- La principal orden religiosa que llegó en el siglo XVI y fue punta de lanza en la conquista ideológica de toda la tierra conquistada de los españoles en la Nueva España fue la:",
-                opciones: ["A) jesuita.", "B) dominica.", "C) agustina.", "D) franciscana."],
-                correcta: "D",
-                explicacion: "Franciscanos (primeros evangelizadores)."
-            },
-            {
-                categoria: "Historia de México",
-                texto: "10.-El primer sistema político de gobierno que estableció Cortés en la Nueva España tiene cierta similitud con lo que se denomina:",
-                opciones: ["A) autocracia.", "B) oligarquía.", "C) monarquía.", "D) democracia."],
-                correcta: "A",
-                explicacion: "Autocracia (poder absoluto de Cortés)."
-            },
-            {
-                categoria: "Historia de México",
-                texto: "11.- El repartimiento impuesto en la época colonial de México para los indios consistió en:",
-                opciones: ["A) pagar un cierto tributo.", "B) trabajar de manera temporal.", "C) sembrar tierras de cultivo.", "D) trabajar mediante un contrato y un salario."],
-                correcta: "B",
-                explicacion: "Trabajo temporal obligatorio."
-            },
-            {
-                categoria: "Historia de México",
-                texto: "12.- Para 1528, en México se estableció la Audiencia como forma de gobierno, este organismo se dedicó a las cuestiones:",
-                opciones: ["A) judiciales y legislativas.", "B) ejecutivas y legislativas.", "C) judiciales y administrativas.", "D) legislativas y administrativas."],
-                correcta: "C",
-                explicacion: "Judiciales y administrativas."
-            },
-            {
-                categoria: "Historia de México",
-                texto: "13.- De las siguientes funciones, ¿cuál no estuvo bajo la autoridad de los virreyes?",
-                opciones: ["A) II, III y V", "B) I, III y IV", "C) todas, excepto V", "D) todas, excepto II"],
-                correcta: "C",
-                explicacion: "Fundación de ciudades no era exclusiva del virrey."
-            },
-            {
-                categoria: "Historia de México",
-                texto: "14.- Las primeras minas que se descubrieron en México durante la Nueva España, fueron en el estado de:",
-                opciones: ["A) Hidalgo.", "B) Guerrero.", "C) Zacatecas.", "D) San Luis Potosí."],
-                correcta: "C",
-                explicacion: "Zacatecas (1546)."
-            },
-            {
-                categoria: "Historia de México",
-                texto: "15.- El comercio interior en el país, desde los tiempos de la Colonia, ha tenido grandes problemas debido a:",
-                opciones: ["A) la gran inseguridad en los caminos.", "B) los altos impuestos durante su traslado.", "C) la centralización de los centros de producción.", "D) las malas condiciones de la infraestructura ferroviaria."],
-                correcta: "A",
-                explicacion: "Inseguridad en caminos."
-            },
-            {
-                categoria: "Historia de México",
-                texto: "16.- Uno de los recursos con los que se han financiado todo país, son los impuestos. En el periodo de la Colonia en México uno de éstos fue muy parecido al IVA, al cual se le denominó:",
-                opciones: ["A) Tributo.", "B) Alcabala.", "C) Almojarifazgo.", "D) Quinto Real."],
-                correcta: "B",
-                explicacion: "Alcabala (impuesto sobre ventas)."
-            },
-            {
-                categoria: "Historia de México",
-                texto: "17.- La Casa de Contratación de Sevilla establecido en la época de la Colonia en América, tuvo entre sus funciones primordiales, las que corresponden en estos tiempos a:",
-                opciones: ["A) la Secretaría de Gobernación.", "B) el Banco de Comercio Exterior.", "C) la Secretaría de Relaciones Exteriores.", "D) la Secretaría de Comunicaciones y Transportes."],
-                correcta: "B",
-                explicacion: "Control del comercio exterior."
-            },
-            {
-                categoria: "Historia de México",
-                texto: "18.-Los objetivos esenciales de las reformas borbónicas fueron los siguientes, excepto:",
-                opciones: ["A) restar poder y riqueza a la Iglesia.", "B) implantar un gobierno parlamentario.", "C) restar poder a los virreyes y a las Audiencias.", "D) retirar al Consulado de comerciantes la concesión de administrar las alcabalas de la Ciudad de México."],
-                correcta: "B",
-                explicacion: "No implantaron parlamento."
-            },
-            {
-                categoria: "Historia de México",
-                texto: "19.- Causas externas que influyeron para que la Nueva España se empezara a independizar de los peninsulares.",
-                opciones: ["A) I y IV", "B) II y III", "C) I y V", "D) III y IV"],
-                correcta: "C",
-                explicacion: "Invasión napoleónica y independencia de EUA."
-            },
-            {
-                categoria: "Historia de México",
-                texto: "20.- Los principales detonadores para que los novohispanos decidieran independizarse de España, son los siguientes, excepto:",
-                opciones: ["A) las marcadas diferencias sociales en la Nueva España.", "B) el abuso de los españoles al mantener el control absoluto de las actividades económicas del país.", "C) el severo monopolio de los peninsulares en los cargos públicos.", "D) la creación de las Intendencias como nueva división administrativa y política del territorio novohispano."],
-                correcta: "D",
-                explicacion: "Las Intendencias fueron reformas borbónicas, no detonador de independencia."
-            },
+            // HISTORIA DE MÉXICO 41-60
+            {categoria:"Historia de México", texto:"1.- En el periodo preclásico de Mesoamérica, una de las primeras civilizaciones que se estableció en el Altiplano central, fueron los:", opciones:["A) toltecas.","B) mexicas.","C) cuicuilcas.","D) teotihuacanos."], correcta:"C", explicacion:"Cuicuilco."},
+            {categoria:"Historia de México", texto:"2.- Los Batabood fueron parte de la estructura política de los pueblos mayas y estaba compuesto por los:", opciones:["A) militares.","B) jefes locales.","C) sacerdotes.","D) comerciantes."], correcta:"B", explicacion:"Jefes locales."},
+            {categoria:"Historia de México", texto:"3.- Una de las características fundamentales de las sociedades en las primeras civilizaciones mesoamericanas, fue que:", opciones:["A) la familia definía el estrato social.","B) los guerreros gobernaban los pueblos.","C) el poder lo ostentaban los patriarcas.","D) en la parte superior de la sociedad se encontraban los sacerdotes."], correcta:"D", explicacion:"Teocracia."},
+            {categoria:"Historia de México", texto:"4.- El Popol Vuh fue una obra literaria de los mayas, la cual trata de:", opciones:["A) los dioses.","B) la poesía maya.","C) la creación de la tierra.","D) los descubrimientos astronómicos."], correcta:"C", explicacion:"Creación de la tierra."},
+            {categoria:"Historia de México", texto:"5.- Durante la época de esplendor de los aztecas, aunque no existía una clase media definida dentro de la estructura social, se puede decir que si se compara con la situación actual ésta sería compuesta por:", opciones:["A) comerciantes y artesanos.","B) empresarios y funcionarios de gobierno.","C) militares de alto rango y empresarios.","D) capitalistas y funcionarios de gobierno."], correcta:"A", explicacion:"Pochtecas y artesanos."},
+            {categoria:"Historia de México", texto:"6.- Según la historia, Cortés vio actuar por primera vez a los recaudadores de tributo de Moctezuma en la ciudad de:", opciones:["A) Cholula.","B) Tlaxcala.","C) Villa Rica.","D) Cempoala."], correcta:"D", explicacion:"Cempoala."},
+            {categoria:"Historia de México", texto:"7.- Las características esenciales de la conquista de México fueron principalmente militar y:", opciones:["A) social.","B) política.","C) espiritual.","D) económica."], correcta:"C", explicacion:"Espiritual."},
+            {categoria:"Historia de México", texto:"8.- Algunas características de la encomienda implantada por Hernán Cortés en la Nueva España, fueron:", opciones:["A) I, II y III","B) I, III y VI","C) II, III y VII","D) II, VI y VII"], correcta:"C", explicacion:"Pago de tributo, instrucción y asignación."},
+            {categoria:"Historia de México", texto:"9.- La principal orden religiosa que llegó en el siglo XVI y fue punta de lanza en la conquista ideológica de toda la tierra conquistada de los españoles en la Nueva España fue la:", opciones:["A) jesuita.","B) dominica.","C) agustina.","D) franciscana."], correcta:"D", explicacion:"Franciscana."},
+            {categoria:"Historia de México", texto:"10.-El primer sistema político de gobierno que estableció Cortés en la Nueva España tiene cierta similitud con lo que se denomina:", opciones:["A) autocracia.","B) oligarquía.","C) monarquía.","D) democracia."], correcta:"A", explicacion:"Autocracia."},
+            {categoria:"Historia de México", texto:"11.- El repartimiento impuesto en la época colonial de México para los indios consistió en:", opciones:["A) pagar un cierto tributo.","B) trabajar de manera temporal.","C) sembrar tierras de cultivo.","D) trabajar mediante un contrato y un salario."], correcta:"B", explicacion:"Trabajo temporal."},
+            {categoria:"Historia de México", texto:"12.- Para 1528, en México se estableció la Audiencia como forma de gobierno, este organismo se dedicó a las cuestiones:", opciones:["A) judiciales y legislativas.","B) ejecutivas y legislativas.","C) judiciales y administrativas.","D) legislativas y administrativas."], correcta:"C", explicacion:"Judiciales y administrativas."},
+            {categoria:"Historia de México", texto:"13.- De las siguientes funciones, ¿cuál no estuvo bajo la autoridad de los virreyes?", opciones:["A) II, III y V","B) I, III y IV","C) todas, excepto V","D) todas, excepto II"], correcta:"C", explicacion:"Fundación de ciudades."},
+            {categoria:"Historia de México", texto:"14.- Las primeras minas que se descubrieron en México durante la Nueva España, fueron en el estado de:", opciones:["A) Hidalgo.","B) Guerrero.","C) Zacatecas.","D) San Luis Potosí."], correcta:"C", explicacion:"Zacatecas."},
+            {categoria:"Historia de México", texto:"15.- El comercio interior en el país, desde los tiempos de la Colonia, ha tenido grandes problemas debido a:", opciones:["A) la gran inseguridad en los caminos.","B) los altos impuestos durante su traslado.","C) la centralización de los centros de producción.","D) las malas condiciones de la infraestructura ferroviaria."], correcta:"A", explicacion:"Inseguridad en caminos."},
+            {categoria:"Historia de México", texto:"16.- Uno de los recursos con los que se han financiado todo país, son los impuestos. En el periodo de la Colonia en México uno de éstos fue muy parecido al IVA, al cual se le denominó:", opciones:["A) Tributo.","B) Alcabala.","C) Almojarifazgo.","D) Quinto Real."], correcta:"B", explicacion:"Alcabala."},
+            {categoria:"Historia de México", texto:"17.- La Casa de Contratación de Sevilla establecido en la época de la Colonia en América, tuvo entre sus funciones primordiales, las que corresponden en estos tiempos a:", opciones:["A) la Secretaría de Gobernación.","B) el Banco de Comercio Exterior.","C) la Secretaría de Relaciones Exteriores.","D) la Secretaría de Comunicaciones y Transportes."], correcta:"B", explicacion:"Control del comercio exterior."},
+            {categoria:"Historia de México", texto:"18.-Los objetivos esenciales de las reformas borbónicas fueron los siguientes, excepto:", opciones:["A) restar poder y riqueza a la Iglesia.","B) implantar un gobierno parlamentario.","C) restar poder a los virreyes y a las Audiencias.","D) retirar al Consulado de comerciantes la concesión de administrar las alcabalas de la Ciudad de México."], correcta:"B", explicacion:"No implantaron parlamento."},
+            {categoria:"Historia de México", texto:"19.- Causas externas que influyeron para que la Nueva España se empezara a independizar de los peninsulares.", opciones:["A) I y IV","B) II y III","C) I y V","D) III y IV"], correcta:"C", explicacion:"Invasión napoleónica y EUA."},
+            {categoria:"Historia de México", texto:"20.- Los principales detonadores para que los novohispanos decidieran independizarse de España, son los siguientes, excepto:", opciones:["A) las marcadas diferencias sociales en la Nueva España.","B) el abuso de los españoles al mantener el control absoluto de las actividades económicas del país.","C) el severo monopolio de los peninsulares en los cargos públicos.","D) la creación de las Intendencias como nueva división administrativa y política del territorio novohispano."], correcta:"D", explicacion:"Intendencias no fueron detonador."},
 
-            // ==================== FILOSOFÍA (20 preguntas) ====================
-            {
-                categoria: "Filosofía",
-                texto: "1.- Procedimiento intelectual, filosófico claro exacto y ordenado, cuyo objeto de estudio es el tratado de leyes del pensamiento y de cómo el entendimiento avanza o retrocede.",
-                opciones: ["A) Lógica", "B) Filosofía", "C) Ontología", "D) Epistemología"],
-                correcta: "A",
-                explicacion: "Lógica."
-            },
-            {
-                categoria: "Filosofía",
-                texto: "2.- El tipo de lenguaje que se utiliza en la investigación científica se denomina:",
-                opciones: ["A) formal.", "B) directivo.", "C) expresivo.", "D) informativo."],
-                correcta: "A",
-                explicacion: "Lenguaje formal."
-            },
-            {
-                categoria: "Filosofía",
-                texto: "3.- En el lenguaje natural, la estructura del pensamiento está compuesta por lo siguiente, excepto:",
-                opciones: ["A) juicio.", "B) raciocinio.", "C) concepto.", "D) enunciado."],
-                correcta: "B",
-                explicacion: "Raciocinio no es estructura básica."
-            },
-            {
-                categoria: "Filosofía",
-                texto: "4.- La lógica material tiene como objetivo llevar al proceso de pensamiento a una conclusión:",
-                opciones: ["A) real.", "B) válida.", "C) positiva.", "D) verdadera."],
-                correcta: "D",
-                explicacion: "Verdadera."
-            },
-            {
-                categoria: "Filosofía",
-                texto: "5.- La estructura del pensamiento, con base a la lógica aristotélica, determina que toda idea general, abstracta, mental e intelectual de un objeto que se expresa mediante algún término, se le denomina:",
-                opciones: ["A) juicio.", "B) premisa.", "C) concepto.", "D) proposición."],
-                correcta: "C",
-                explicacion: "Concepto."
-            },
-            {
-                categoria: "Filosofía",
-                texto: "6.- Con base al árbol de Porfirio, se puede afirmar que:",
-                opciones: ["A) no hay relación entre comprensión y extensión.", "B) hay una relación similar entre comprensión y extensión.", "C) existe una relación inversamente proporcional entre la extensión y la comprensión de los conceptos.", "D) existe una relación directamente proporcional entre la extensión y la comprensión de los conceptos."],
-                correcta: "C",
-                explicacion: "Inversamente proporcional."
-            },
-            {
-                categoria: "Filosofía",
-                texto: "7.- De los siguientes juicios, ¿cuál se considera infinito?",
-                opciones: ["A) Los piojos no son arácnidos.", "B) La televisión es un aparato eléctrico.", "C) Todos los hombres son masculinos.", "D) La película es no conveniente para ti."],
-                correcta: "D",
-                explicacion: "Juicio infinito negativo."
-            },
-            {
-                categoria: "Filosofía",
-                texto: "8.- El siguiente enunciado: “ningún ladrón es inocente”, es un juicio que con base al cuadro de oposición se simboliza con la letra:",
-                opciones: ["A) E", "B) I", "C) O", "D) A"],
-                correcta: "A",
-                explicacion: "E = universal negativo."
-            },
-            {
-                categoria: "Filosofía",
-                texto: "9.- El primer enunciado en el silogismo 'Todos los peces son animales / El salmón es un pez / Entonces, el salmón es animal' se conoce como:",
-                opciones: ["A) antecedente.", "B) término mayor.", "C) premisa mayor.", "D) proposición mayor."],
-                correcta: "C",
-                explicacion: "Premisa mayor."
-            },
-            {
-                categoria: "Filosofía",
-                texto: "10.- El razonamiento se puede decir que es:",
-                opciones: ["A) válido.", "B) simple.", "C) inductivo.", "D) verdadero."],
-                correcta: "A",
-                explicacion: "Válido (estructura correcta)."
-            },
-            {
-                categoria: "Filosofía",
-                texto: "11.- La conclusión del razonamiento es del tipo:",
-                opciones: ["A) análoga.", "B) compleja.", "C) inductiva.", "D) deductiva."],
-                correcta: "D",
-                explicacion: "Deductiva."
-            },
-            {
-                categoria: "Filosofía",
-                texto: "12.- La figura silogística que aparece en la conclusión es:",
-                opciones: ["A) MP", "B) SM", "C) MS", "D) SP"],
-                correcta: "D",
-                explicacion: "SP (sujeto-predicado)."
-            },
-            {
-                categoria: "Filosofía",
-                texto: "13.- El siguiente enunciado: “O termino la ingeniería o me voy de carnicero”, se traduce a lenguaje simbólico:",
-                opciones: ["A) p ∨ q", "B) p ∧ q", "C) p ⇒ q", "D) p ∨ q"],
-                correcta: "A",
-                explicacion: "Disyunción (o)."
-            },
-            {
-                categoria: "Filosofía",
-                texto: "14.- En la siguiente expresión: p ⇔ q, si: p − 1 = q y p = 1 y q = 0, se tiene que es:",
-                opciones: ["A) falso.", "B) válido.", "C) inválido.", "D) verdadero."],
-                correcta: "A",
-                explicacion: "Falso (bicondicional no se cumple)."
-            },
-            {
-                categoria: "Filosofía",
-                texto: "15.- Para demostrar que un argumento es válido o inválido se utiliza las leyes de la implicación, si en el enunciado: p ⇒ q / p / q se está utilizando el modo:",
-                opciones: ["A) MPP", "B) MTT", "C) MTP", "D) CONM"],
-                correcta: "A",
-                explicacion: "Modus Ponens (MPP)."
-            },
-            {
-                categoria: "Filosofía",
-                texto: "16.- De los siguientes argumentos, ¿cuál representa un ejemplo del modo SH?",
-                opciones: ["A) p ⇒ q / p / q", "B) p ⇒ q / q ⇒ r / p ⇒ r", "C) p ⇔ q / q ⇔ r / p ⇒ q", "D) p ⇒ q / r / p ⇔ r"],
-                correcta: "B",
-                explicacion: "Modo hipotético silogismo."
-            },
-            {
-                categoria: "Filosofía",
-                texto: "17.- Según las leyes de equivalencia en los argumentos, ¿cuál sería un ejemplo que aplica la ley de la distribución?",
-                opciones: ["A) (p ∧ q) ∧ r ⇔ p ∧ (q ∧ r)", "B) p ∧ (q ∨ r) ⇔ (p ∧ q) ∨ (p ∧ r)", "C) p ∨ (q ∧ r) ⇔ (p ∧ q) ∨ (p ∧ r)", "D) p ∨ (q ⇔ r) ⇔ q ∨ (p ⇔ r)"],
-                correcta: "B",
-                explicacion: "Distribución de conjunción sobre disyunción."
-            },
-            {
-                categoria: "Filosofía",
-                texto: "18.- A los argumentos incorrectos que voluntariamente y con toda conciencia se utilizan para engañar a las personas, se denominan:",
-                opciones: ["A) falacia.", "B) sofisma.", "C) blasfemia.", "D) anfibología."],
-                correcta: "B",
-                explicacion: "Sofisma (engaño intencional)."
-            },
-            {
-                categoria: "Filosofía",
-                texto: "19.- En el siguiente enunciado: 'Los vendedores pidieron más comisión a la empresa y un auto último modelo.' Es un ejemplo de sofisma de:",
-                opciones: ["A) causa.", "B) dicción.", "C) anfibología.", "D) equivocación."],
-                correcta: "C",
-                explicacion: "Anfibología (ambigüedad)."
-            },
-            {
-                categoria: "Filosofía",
-                texto: "20.- El razonamiento inductivo parte de un conocimiento:",
-                opciones: ["A) formal a uno material.", "B) general a uno particular.", "C) empírico a uno científico.", "D) particular a uno universal."],
-                correcta: "D",
-                explicacion: "De particular a universal."
-            }
+            // FILOSOFÍA 61-80
+            {categoria:"Filosofía", texto:"1.- Procedimiento intelectual, filosófico claro exacto y ordenado, cuyo objeto de estudio es el tratado de leyes del pensamiento y de cómo el entendimiento avanza o retrocede.", opciones:["A) Lógica","B) Filosofía","C) Ontología","D) Epistemología"], correcta:"A", explicacion:"Lógica."},
+            {categoria:"Filosofía", texto:"2.- El tipo de lenguaje que se utiliza en la investigación científica se denomina:", opciones:["A) formal.","B) directivo.","C) expresivo.","D) informativo."], correcta:"A", explicacion:"Formal."},
+            {categoria:"Filosofía", texto:"3.- En el lenguaje natural, la estructura del pensamiento está compuesta por lo siguiente, excepto:", opciones:["A) juicio.","B) raciocinio.","C) concepto.","D) enunciado."], correcta:"B", explicacion:"Raciocinio no es estructura básica."},
+            {categoria:"Filosofía", texto:"4.- La lógica material tiene como objetivo llevar al proceso de pensamiento a una conclusión:", opciones:["A) real.","B) válida.","C) positiva.","D) verdadera."], correcta:"D", explicacion:"Verdadera."},
+            {categoria:"Filosofía", texto:"5.- La estructura del pensamiento, con base a la lógica aristotélica, determina que toda idea general, abstracta, mental e intelectual de un objeto que se expresa mediante algún término, se le denomina:", opciones:["A) juicio.","B) premisa.","C) concepto.","D) proposición."], correcta:"C", explicacion:"Concepto."},
+            {categoria:"Filosofía", texto:"6.- Con base al árbol de Porfirio, se puede afirmar que:", opciones:["A) no hay relación entre comprensión y extensión.","B) hay una relación similar entre comprensión y extensión.","C) existe una relación inversamente proporcional entre la extensión y la comprensión de los conceptos.","D) existe una relación directamente proporcional entre la extensión y la comprensión de los conceptos."], correcta:"C", explicacion:"Inversamente proporcional."},
+            {categoria:"Filosofía", texto:"7.- De los siguientes juicios, ¿cuál se considera infinito?", opciones:["A) Los piojos no son arácnidos.","B) La televisión es un aparato eléctrico.","C) Todos los hombres son masculinos.","D) La película es no conveniente para ti."], correcta:"D", explicacion:"Juicio infinito negativo."},
+            {categoria:"Filosofía", texto:"8.- El siguiente enunciado: “ningún ladrón es inocente”, es un juicio que con base al cuadro de oposición se simboliza con la letra:", opciones:["A) E","B) I","C) O","D) A"], correcta:"A", explicacion:"E = universal negativo."},
+            {categoria:"Filosofía", texto:"9.- El primer enunciado en el silogismo 'Todos los peces son animales / El salmón es un pez / Entonces, el salmón es animal' se conoce como:", opciones:["A) antecedente.","B) término mayor.","C) premisa mayor.","D) proposición mayor."], correcta:"C", explicacion:"Premisa mayor."},
+            {categoria:"Filosofía", texto:"10.- El razonamiento se puede decir que es:", opciones:["A) válido.","B) simple.","C) inductivo.","D) verdadero."], correcta:"A", explicacion:"Válido."},
+            {categoria:"Filosofía", texto:"11.- La conclusión del razonamiento es del tipo:", opciones:["A) análoga.","B) compleja.","C) inductiva.","D) deductiva."], correcta:"D", explicacion:"Deductiva."},
+            {categoria:"Filosofía", texto:"12.- La figura silogística que aparece en la conclusión es:", opciones:["A) MP","B) SM","C) MS","D) SP"], correcta:"D", explicacion:"SP."},
+            {categoria:"Filosofía", texto:"13.- El siguiente enunciado: “O termino la ingeniería o me voy de carnicero”, se traduce a lenguaje simbólico:", opciones:["A) p ∨ q","B) p ∧ q","C) p ⇒ q","D) p ∨ q"], correcta:"A", explicacion:"Disyunción."},
+            {categoria:"Filosofía", texto:"14.- En la siguiente expresión: p ⇔ q, si: p − 1 = q y p = 1 y q = 0, se tiene que es:", opciones:["A) falso.","B) válido.","C) inválido.","D) verdadero."], correcta:"A", explicacion:"Falso."},
+            {categoria:"Filosofía", texto:"15.- Para demostrar que un argumento es válido o inválido se utiliza las leyes de la implicación, si en el enunciado: p ⇒ q / p / q se está utilizando el modo:", opciones:["A) MPP","B) MTT","C) MTP","D) CONM"], correcta:"A", explicacion:"Modus Ponens."},
+            {categoria:"Filosofía", texto:"16.- De los siguientes argumentos, ¿cuál representa un ejemplo del modo SH?", opciones:["A) p ⇒ q / p / q","B) p ⇒ q / q ⇒ r / p ⇒ r","C) p ⇔ q / q ⇔ r / p ⇒ q","D) p ⇒ q / r / p ⇔ r"], correcta:"B", explicacion:"Modo hipotético."},
+            {categoria:"Filosofía", texto:"17.- Según las leyes de equivalencia en los argumentos, ¿cuál sería un ejemplo que aplica la ley de la distribución?", opciones:["A) (p ∧ q) ∧ r ⇔ p ∧ (q ∧ r)","B) p ∧ (q ∨ r) ⇔ (p ∧ q) ∨ (p ∧ r)","C) p ∨ (q ∧ r) ⇔ (p ∧ q) ∨ (p ∧ r)","D) p ∨ (q ⇔ r) ⇔ q ∨ (p ⇔ r)"], correcta:"B", explicacion:"Distribución."},
+            {categoria:"Filosofía", texto:"18.- A los argumentos incorrectos que voluntariamente y con toda conciencia se utilizan para engañar a las personas, se denominan:", opciones:["A) falacia.","B) sofisma.","C) blasfemia.","D) anfibología."], correcta:"B", explicacion:"Sofisma."},
+            {categoria:"Filosofía", texto:"19.- En el siguiente enunciado: 'Los vendedores pidieron más comisión a la empresa y un auto último modelo.' Es un ejemplo de sofisma de:", opciones:["A) causa.","B) dicción.","C) anfibología.","D) equivocación."], correcta:"C", explicacion:"Anfibología."},
+            {categoria:"Filosofía", texto:"20.- El razonamiento inductivo parte de un conocimiento:", opciones:["A) formal a uno material.","B) general a uno particular.","C) empírico a uno científico.","D) particular a uno universal."], correcta:"D", explicacion:"De particular a universal."}
         ];
 
-        // ==================== VARIABLES GLOBALES ====================
-        let nombreUsuario = "";
-        let correoUsuario = "";
-        let indicePreguntaActual = 0;
-        let puntaje = 0;
-        let tiempoRestante = 5400; // 90 minutos en segundos
+        // ==================== CONFIGURACIÓN (SOLO CAMBIA ESTA LÍNEA) ====================
+        let webhookUrl = "https://script.google.com/macros/s/AKfycbxTrNCamAvm-MGqYVjoDQeNoRX6XRcdTU5xbhOAcCSd8LDVqa_EKCzsdO-jtCbbtmNB/exec";  
+        // ←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←
+        // PEGA AQUÍ TU URL DEL APPS SCRIPT (la que termina en /exec)
+
+        let nombreUsuario = "", correoUsuario = "", indicePreguntaActual = 0, puntaje = 0;
+        let tiempoRestante = 5400;
         let intervaloCronometro;
         let respuestasUsuario = [];
 
-        // ==================== FUNCIONES ====================
         function iniciarExamen() {
             nombreUsuario = document.getElementById("name").value.trim();
             correoUsuario = document.getElementById("email").value.trim();
-
-            if (!nombreUsuario || !correoUsuario) {
-                alert("Por favor ingresa tu nombre y correo electrónico.");
-                return;
-            }
+            if (!nombreUsuario || !correoUsuario) return alert("Por favor ingresa nombre y correo");
 
             document.getElementById("start-screen").style.display = "none";
             document.getElementById("quiz-screen").style.display = "block";
-
-            indicePreguntaActual = 0;
-            puntaje = 0;
-            respuestasUsuario = [];
-            tiempoRestante = 5400;
-
             iniciarCronometro();
             mostrarPregunta();
         }
 
         function iniciarCronometro() {
-            const timerEl = document.getElementById("timer");
             intervaloCronometro = setInterval(() => {
                 tiempoRestante--;
-                const minutos = Math.floor(tiempoRestante / 60);
-                const segundos = tiempoRestante % 60;
-                timerEl.textContent = `${minutos}:${segundos < 10 ? "0" : ""}${segundos}`;
-
-                if (tiempoRestante <= 0) {
-                    clearInterval(intervaloCronometro);
-                    finalizarExamen();
-                }
+                const m = Math.floor(tiempoRestante / 60);
+                const s = tiempoRestante % 60;
+                document.getElementById("timer").textContent = `${m}:${s < 10 ? '0' : ''}${s}`;
+                if (tiempoRestante <= 0) finalizarExamen();
             }, 1000);
         }
 
         function mostrarPregunta() {
-            const pregunta = preguntas[indicePreguntaActual];
-            
-            document.getElementById("section-title").textContent = `Sección: ${pregunta.categoria}`;
+            const p = preguntas[indicePreguntaActual];
+            document.getElementById("section-title").textContent = `Sección: ${p.categoria}`;
             document.getElementById("current-q").textContent = indicePreguntaActual + 1;
-            document.getElementById("question-text").innerHTML = pregunta.texto;
+            document.getElementById("question-text").innerHTML = p.texto;
 
-            const container = document.getElementById("options-container");
-            container.innerHTML = "";
-
-            pregunta.opciones.forEach((opcion, index) => {
+            const cont = document.getElementById("options-container");
+            cont.innerHTML = "";
+            p.opciones.forEach(op => {
                 const div = document.createElement("div");
                 div.className = "option";
-                div.innerHTML = `
-                    <label>
-                        <input type="radio" name="respuesta" value="${opcion[0]}">
-                        ${opcion}
-                    </label>
-                `;
-                container.appendChild(div);
+                div.innerHTML = `<label><input type="radio" name="respuesta" value="${op[0]}"> ${op}</label>`;
+                cont.appendChild(div);
             });
         }
 
         function enviarRespuesta() {
-            const radios = document.getElementsByName("respuesta");
-            let seleccionada = null;
+            const sel = document.querySelector('input[name="respuesta"]:checked');
+            if (!sel) return alert("Selecciona una opción");
 
-            for (let radio of radios) {
-                if (radio.checked) {
-                    seleccionada = radio.value;
-                    break;
-                }
-            }
-
-            if (!seleccionada) {
-                alert("Selecciona una opción antes de continuar.");
-                return;
-            }
-
-            const preguntaActual = preguntas[indicePreguntaActual];
-            const esCorrecta = seleccionada === preguntaActual.correcta;
-
+            const correcta = preguntas[indicePreguntaActual].correcta;
+            const esCorrecta = sel.value === correcta;
             if (esCorrecta) puntaje++;
 
-            respuestasUsuario.push({
-                pregunta: preguntaActual.texto,
-                respuestaUsuario: seleccionada,
-                correcta: preguntaActual.correcta,
-                esCorrecta: esCorrecta
-            });
-
-            // Mostrar retroalimentación
             document.getElementById("quiz-screen").style.display = "none";
-            const feedbackScreen = document.getElementById("feedback-screen");
-            feedbackScreen.style.display = "block";
-
+            const fb = document.getElementById("feedback-screen");
+            fb.style.display = "block";
             document.getElementById("feedback-title").textContent = esCorrecta ? "¡Correcto!" : "Incorrecto";
             document.getElementById("feedback-title").className = esCorrecta ? "feedback-correct" : "feedback-incorrect";
-
-            document.getElementById("feedback-question").innerHTML = preguntaActual.texto;
-            document.getElementById("user-answer").innerHTML = `<strong>${seleccionada}</strong>`;
-            document.getElementById("correct-answer").innerHTML = `<strong>${preguntaActual.correcta}</strong>`;
-            document.getElementById("explanation").innerHTML = preguntaActual.explicacion;
+            document.getElementById("feedback-question").innerHTML = preguntas[indicePreguntaActual].texto;
+            document.getElementById("user-answer").innerHTML = sel.value;
+            document.getElementById("correct-answer").innerHTML = correcta;
+            document.getElementById("explanation").innerHTML = preguntas[indicePreguntaActual].explicacion;
         }
 
         function siguientePregunta() {
             indicePreguntaActual++;
-
             if (indicePreguntaActual < preguntas.length) {
                 document.getElementById("feedback-screen").style.display = "none";
                 document.getElementById("quiz-screen").style.display = "block";
@@ -886,42 +300,33 @@
             clearInterval(intervaloCronometro);
             document.getElementById("quiz-screen").style.display = "none";
             document.getElementById("feedback-screen").style.display = "none";
-            const resultsScreen = document.getElementById("results-screen");
-            resultsScreen.style.display = "block";
+            document.getElementById("results-screen").style.display = "block";
 
-            const porcentaje = Math.round((puntaje / preguntas.length) * 100);
-            document.getElementById("final-score").innerHTML = 
-                `Tu puntuación: <strong>${puntaje} / ${preguntas.length}</strong><br>${porcentaje}%`;
+            const por = Math.round((puntaje / preguntas.length) * 100);
+            document.getElementById("final-score").innerHTML = `Puntuación: <strong>${puntaje} / ${preguntas.length}</strong><br>${por}%`;
             document.getElementById("final-name").innerHTML = `Nombre: <strong>${nombreUsuario}</strong>`;
             document.getElementById("final-email").innerHTML = `Correo: <strong>${correoUsuario}</strong>`;
         }
 
         function enviarResultadosGoogleSheet() {
-            // === REEMPLAZA ESTE URL CON EL DE TU GOOGLE FORM ===
-            // Crea un Google Form con campos: 
-            // entry.123456789 = Nombre
-            // entry.987654321 = Correo
-            // entry.111222333 = Puntuación
-            const formUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX/formResponse";
+            const data = {
+                nombre: nombreUsuario,
+                correo: correoUsuario,
+                puntaje: `${puntaje}/${preguntas.length}`,
+                porcentaje: Math.round((puntaje / preguntas.length) * 100) + "%"
+            };
 
-            const formData = new FormData();
-            formData.append("entry.123456789", nombreUsuario);   // ← Cambia por tu ID real
-            formData.append("entry.987654321", correoUsuario);   // ← Cambia por tu ID real
-            formData.append("entry.111222333", `${puntaje}/${preguntas.length} (${Math.round((puntaje/preguntas.length)*100)}%)`);
-
-            fetch(formUrl, {
+            fetch(webhookUrl, {
                 method: "POST",
-                body: formData,
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(data),
                 mode: "no-cors"
             }).then(() => {
-                alert(`✅ Resultados enviados correctamente a tu Google Sheet!\n\nPuntuación: ${puntaje}/${preguntas.length}`);
-            }).catch(() => {
-                alert("❌ No se pudo enviar. Verifica tu Google Form URL.");
-            });
+                alert(`✅ Resultados enviados correctamente a tu Google Sheet!\n\nNombre: ${nombreUsuario}\nPuntuación: ${puntaje}/${preguntas.length}`);
+            }).catch(() => alert("❌ Error al enviar. Verifica que la URL del Apps Script sea correcta."));
         }
 
-        // ==================== INICIALIZACIÓN ====================
-        console.log("%c✅ Simulador Exani II cargado correctamente (80 preguntas del documento PDF)", "color:#ffd700;font-weight:bold");
+        console.log("%c✅ Simulador Ceneval Exani II cargado correctamente (80 preguntas)", "color:#ffd700;font-weight:bold");
     </script>
 </body>
 </html>
